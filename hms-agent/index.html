@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEC-HMS agent benchmark</title>
+<meta name="description" content="How well can AI agents build and calibrate a hydrologic model of a real watershed? Twelve watersheds, one year shown, two years kept back.">
+<link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#after">Skip the walkthrough</a>
+<header class="bar">
+  <span class="site">HEC-HMS agents</span>
+  <nav aria-label="Pages"><a href="./" aria-current="page">Benchmark</a><a href="copilot.html">Co-pilot</a></nav>
+</header>
+<main>
+<section class="story wide" id="opening" aria-label="The test">
+  <div class="stage">
+    <div class="words">
+      <article><h1>Can an AI agent model a real watershed?</h1>
+        <p>We gave AI agents twelve watersheds around Charlotte, North Carolina, and HEC-HMS, the program engineers use to model floods.</p>
+        <p class="hint">Scroll to see how the test works</p></article>
+      <article><h2>One year to learn from</h2>
+        <p>For each watershed the agent gets one year of rain and flow, read every 15 minutes at USGS gauges. From that it builds a model, fits it, and hands it over.</p>
+        <p>The next two years stay covered. The model is scored on those.</p></article>
+    </div>
+    <figure class="canvas"></figure>
+    <div class="progress" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="story wide" id="walk" aria-label="How it works: one trial from start to finish">
+  <div class="stage">
+    <div class="words">
+      <article><h2>One trial, start to finish</h2>
+        <p>McAlpine Creek is the largest of the twelve: <span data-say="area"></span> square miles with six stream gauges. The agent here is <span data-say="model"></span>.</p></article>
+      <article><h2>It lays out the model</h2>
+        <p>Ten subbasins turn rain into runoff. Six reaches carry the water down the creek, from gauge to gauge to the outlet.</p></article>
+      <article><h2>The first run is far off</h2>
+        <p>At the outlet, Hurricane Florence comes out at <span data-say="flood_first"></span> cfs. The creek reached <span data-say="flood_observed"></span>.</p>
+        <p>The fit, by Nash-Sutcliffe efficiency, is <b data-say="first_nse"></b>. A perfect match is 1. Below 0 is worse than guessing the average flow.</p></article>
+      <article><h2>It follows one storm down the creek</h2>
+        <p>On 2 August a flood passed Sardis Road at <span data-say="storm_middle"></span> cfs. It took <span data-say="storm_hours"></span> hours to reach the outlet, and by then it was down to <span data-say="storm_outlet"></span>. The model’s flood is early, and far too high.</p>
+        <blockquote data-quote="storm"></blockquote></article>
+      <article><h2>So it slows the water down</h2>
+        <p>Travel time below Sardis Road goes from <span data-say="travel_before"></span> to <span data-say="travel_after"></span> hours in the first reach, and the lower subbasins hold their runoff longer. It corrects the soil values in the same step. The outlet’s fit goes from <span data-say="first_nse"></span> to <b data-say="slowed_nse"></b>.</p></article>
+      <article><h2>Then gauge by gauge, from the top</h2>
+        <p>HEC-HMS’s own search finds the values: headwaters first, then Sardis Road, then the outlet. The agent decides what each of the <span data-say="searches"></span> searches may change, and whether to keep the answer.</p>
+        <p>Some steps make things worse, and it takes them back. The outlet ends at <b data-say="last_nse"></b>.</p></article>
+      <article><h2>One hurricane is not a year</h2>
+        <p>Florence is so large that a model can score well by matching it and little else. So the agent keeps a second measure, the fit without Florence, and looks for values that hold up on both.</p>
+        <blockquote data-quote="compromise"></blockquote></article>
+      <article><h2>Now the covered years</h2>
+        <p>The finished model runs through two years the agent never had. Across the six gauges it scores <b data-say="score"></b>.</p>
+        <p>Is that good? A plain script, with no judgement in it, gets <span data-say="script"></span> on the same watershed.</p></article>
+    </div>
+    <figure class="canvas"></figure>
+    <div class="progress" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="story wide" id="bar" aria-label="The score to beat">
+  <div class="stage">
+    <div class="words">
+      <article><h2>The score to beat</h2>
+        <p>A score means little on its own. So a plain script models every watershed too, by the same recipe each time and with no judgement in it.</p>
+        <p>This is Clear Creek, <span data-say="area"></span> square miles.</p></article>
+      <article><h2>One fixed recipe</h2>
+        <p>The whole watershed is one subbasin. Each part of it takes the rain of its nearest gauge.</p>
+        <p>The methods never change: Deficit and Constant for losses, Clark for the shape of the flood, Recession for baseflow.</p></article>
+      <article><h2>HEC-HMS fits it</h2>
+        <p>HEC-HMS’s own search tries <span data-say="tries"></span> sets of values against the first year’s flow, the same year the agents get. It keeps the best. Nobody looks at the result.</p></article>
+      <article><h2>That is the bar</h2>
+        <p>The script’s model is then scored on the covered years, as the agents’ models are. On Clear Creek it gets <b data-say="script"></b>.</p>
+        <p>An agent that does no better has added nothing a script would not.</p></article>
+    </div>
+    <figure class="canvas"></figure>
+    <div class="progress" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="story wide" id="compare" aria-label="How the agents compare">
+  <div class="stage">
+    <div class="words">
+      <article><h2>How the agents compare</h2>
+        <p>Twelve watersheds, four trials each by Haiku and Sonnet. Every dot is one finished model, scored on years its agent never saw. 1 is a perfect match; 0 is no better than guessing the average flow.</p>
+        <p>Red dots beat the script.</p></article>
+      <article><h2>On the same six watersheds</h2>
+        <p>Opus has run on six of the twelve so far, once each.* On those six it averages <b data-say="opus_six"></b>, against <span data-say="high_six"></span> for Sonnet at high effort.</p>
+        <p>One run per watershed is a first look, not a measurement.</p></article>
+      <article><h2>What a score costs</h2>
+        <p>Most of the time goes to HEC-HMS computing, not to the agent thinking. Haiku is the cheapest and the slowest: it tends to split a watershed into many subbasins, and they take HEC-HMS longer to run.</p></article>
+      <article><h2>Watershed by watershed</h2>
+        <p>The line on each row is the script’s score. It is a hard bar: <span data-say="beat"></span> of the <span data-say="trials"></span> trials by Haiku and Sonnet clear it.</p>
+        <div class="pick" role="group" aria-label="Show one model"></div></article>
+    </div>
+    <figure class="canvas"></figure>
+    <p class="note" id="asterisk">* Opus ran once on each of six watersheds; the others ran four times on all twelve. In <span data-say="recalled"></span> of its six trials, Opus’s notes also place the covered years, which the task never names, and recall wet weather then. Its score may owe something to that memory. No Haiku or Sonnet trial did this.</p>
+    <div class="progress" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="story wide" id="cost" aria-label="What cost them the score">
+  <div class="stage">
+    <div class="words">
+      <article><h2>What cost them the score?</h2>
+        <p>Sort the same trials by how they model the soil and it looks simple. Those with Soil Moisture Accounting average <b data-say="sma"></b>. Those with the plainer Deficit and Constant average <b data-say="dc"></b>.</p>
+        <p>So is one method worse? We changed one value to find out.</p></article>
+      <article><h2>How that method sees the soil</h2>
+        <p>Soil Moisture Accounting treats the soil as a store that rain fills. Water above the line drains away. Water below it stays until plants use it. That part is called tension storage, and the modeller chooses its size.</p>
+        <p><span data-say="first70"></span> <span data-say="sma_n"></span> trials began with the line less than 70% of the way up, <span data-say="half"></span> of them about half way. The HEC guidance they were given names no usual value.</p></article>
+      <article><h2>Set it low, and the flood disappears</h2>
+        <p>One agent on Clear Creek settled on a line at <span data-say="low"></span>. Before this February storm its soil is nearly empty, so <span data-say="low_in"></span> inches of rain soak in and <span data-say="low_off"></span> run off.</p>
+        <p>The creek reached <span data-say="peak"></span> cfs. The model reached <span data-say="low_peak"></span>.</p></article>
+      <article><h2>Raise one value</h2>
+        <p>We took the agent’s model and moved that line, nothing else, running HEC-HMS each time. The soil is wet when the storm arrives, the rain runs off, and the flood comes back.</p>
+        <p>At <span data-say="high"></span> the score on the covered years goes from <span data-say="low_score"></span> to <b data-say="high_score"></b>. The script gets <span data-say="script"></span>.</p></article>
+      <article><h2>The same change, everywhere</h2>
+        <p>We did the same to every one-subbasin trial that had left the line below 70%. Raised to 90%, <b data-say="better"></b> of <span data-say="changed"></span> score higher, and their average goes from <span data-say="mean_before"></span> to <b data-say="mean_after"></b>.</p>
+        <p>In models split into several subbasins it is less sure: of <span data-say="div_n"></span> we tried, <span data-say="div_up"></span> gained and <span data-say="div_down"></span> lost.</p>
+        <p>Mostly, then, it was not the method. It was one value inside it.</p></article>
+      <article><h2>Why didn’t they find it?</h2>
+        <p>Because the year they could see pointed the other way. As the line goes up, the score on the covered years rises, and the fit to the visible year falls.</p>
+        <p>We chose 90% knowing the answer. An agent that trusted the fit would move the line down, and so would HEC-HMS’s search.</p></article>
+      <article><h2>One hurricane drowned out the rest</h2>
+        <p>Hurricane Florence is <span data-say="florence"></span> of all the variation in that year’s flow. A model that matches Florence fits the year well even if it misses most other floods. This one matches it: <span data-say="flo_model"></span> cfs against <span data-say="flo_obs"></span>.</p></article>
+      <article><h2>The clue was in the winter</h2>
+        <p>On 4 February the creek rose to <span data-say="win_obs"></span> cfs and the model stayed at <span data-say="win_model"></span>. The five largest floods of the covered years also came between November and May. The agent saw the shortfall, tried a little more paved area, and stopped there:</p>
+        <blockquote data-quote="winter"></blockquote></article>
+    </div>
+    <figure class="canvas"></figure>
+    <div class="progress" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="after" id="after">
+  <h2>About the McAlpine Creek trial</h2>
+  <p id="about"></p>
+  <p>This trial ran on an earlier version of the benchmark, whose instructions named the two judged years without giving their records. The benchmark no longer names them.</p>
+  <details><summary>Every run and search in this trial</summary><div class="scroller"><table id="runs"></table></div></details>
+  <h2>A second suspect, not proven</h2>
+  <p>Many trials that used the Recession method for baseflow ran far too wet. In <span data-say="rec_n"></span> of them we lowered the point where baseflow takes over after a flood, from 10% or 20% of the peak to 1%. <span data-say="rec_up"></span> scored higher, but the average only went from <span data-say="rec_before"></span> to <span data-say="rec_after"></span>, and the typical model went from <span data-say="rec_wet"></span> too wet to <span data-say="rec_dry"></span> too dry. That trades one error for another, so we do not count it as the cause.</p>
+  <h2>Every trial in the comparison</h2>
+  <details><summary>Scores, times and costs, trial by trial</summary><div class="scroller"><table id="trials"></table></div></details>
+  <h2>What this does not show</h2>
+  <ul>
+    <li>All twelve watersheds are near one city. Elsewhere, with snow, dams or dry country, the results could differ.</li>
+    <li>One measure, Nash-Sutcliffe efficiency, decides the score, and it gives most weight to the largest floods.</li>
+    <li>The agents see one year, and in several watersheds one hurricane dominates it. An engineer would ask for more.</li>
+    <li>The trials shared one computer. HEC-HMS would take less time than shown if each had run alone.</li>
+  </ul>
+  <h2>Where the data comes from</h2>
+  <p>Flow and rain are from <a href="https://waterdata.usgs.gov/">USGS gauges</a>, streams and catchments from USGS’s <a href="https://www.epa.gov/waterdata/nhdplus-national-hydrography-dataset-plus">NHDPlus</a>, and land cover from EPA’s <a href="https://www.epa.gov/national-aquatic-resource-surveys/streamcat-dataset">StreamCat</a>. Every model runs in <a href="https://www.hec.usace.army.mil/software/hec-hms/">HEC-HMS</a> 4.14, from the U.S. Army Corps of Engineers, who have no part in this work.</p>
+</section>
+</main>
+<noscript><p class="after">The walkthrough needs JavaScript. Its figures are in <a href="data/walk.json">data/walk.json</a>.</p></noscript>
+<div id="tip" role="status" hidden></div>
+<script type="module" src="opening.js"></script>
+<script type="module" src="walk.js"></script>
+<script type="module" src="results.js"></script>
+</body>
+</html>

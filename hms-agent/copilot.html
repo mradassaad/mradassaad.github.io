@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEC-HMS co-pilot</title>
+<meta name="description" content="State the goal in words and the co-pilot builds and calibrates the model in HEC-HMS, showing every change. One real session on McAlpine Creek, Charlotte.">
+<link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#after">Skip the walkthrough</a>
+<header class="bar">
+  <span class="site">HEC-HMS agents</span>
+  <nav aria-label="Pages"><a href="./">Benchmark</a><a href="copilot.html" aria-current="page">Co-pilot</a></nav>
+</header>
+<main>
+<section class="story wide" id="session" aria-label="One session from start to finish">
+  <div class="stage">
+    <div class="words">
+      <article><h1>Say what you want modelled</h1>
+        <p>The co-pilot works in HEC-HMS as an engineer would. It reads the records, lays out the model, runs it, and shows each change before making it.</p>
+        <p>This is one real session on McAlpine Creek in Charlotte: <span data-say="area"></span> square miles and six stream gauges.</p>
+        <p class="hint">Scroll to follow it</p></article>
+      <article><h2>It starts at the top</h2>
+        <blockquote class="steer" data-steer="start"></blockquote>
+        <p>One subbasin above each headwater gauge. The first run fits poorly, so it has HEC-HMS search for better soil values, one creek at a time.</p>
+        <p>The number at each gauge is the Nash-Sutcliffe fit to the year’s flow. A perfect match is 1.</p></article>
+      <article><h2>The fit hides a pattern</h2>
+        <blockquote class="steer" data-steer="season"></blockquote>
+        <p>It lets evaporation follow the seasons. Late winter and spring fill in, February too much. Late summer hardly moves, and it says so:</p>
+        <blockquote data-quote="season"></blockquote></article>
+      <article><h2>A better fit, turned down</h2>
+        <p>Next, groundwater. Four searches raise the fit a little, by losing much of the seepage to deep groundwater.</p>
+        <blockquote class="steer" data-steer="baseflow"></blockquote>
+        <p>It settles on <span data-say="kept"></span> returning to the creek, which balances the volumes across the four gauges.</p></article>
+      <article><h2>Then down the creek</h2>
+        <blockquote class="steer" data-steer="downstream"></blockquote>
+        <p>It reads travel times off past floods, adds the middle of the watershed, runs it, then adds the rest. The model now reaches the outlet, at <b data-say="outlet_first"></b>.</p></article>
+      <article><h2>Too little runoff from small storms</h2>
+        <p>Its explanation is paved area. It had assumed about a third of what the maps show drains straight to a stream. It tries three quarters.</p>
+        <p>Ordinary storms come much closer to the measured peaks, and the year’s volume at the outlet goes from <span data-say="volume_before"></span> short to within <span data-say="volume_after"></span>. But the big floods, already too high, grow.</p></article>
+      <article><h2>A search finds <span data-say="outlet_search"></span></h2>
+        <p>The wide, flat lower valley holds floods back. The model does not.</p>
+        <blockquote class="steer" data-steer="storage"></blockquote>
+        <p>HEC-HMS tries <span data-say="tries"></span> sets of values. Hurricane Florence falls into place, and the outlet’s fit goes from <span data-say="outlet_last"></span> to <b data-say="outlet_search"></b>.</p></article>
+      <article><h2>It leaves the better score out</h2>
+        <p>Then it checks the other storms. Six of the seven ordinary ones get worse, most of them by a lot.</p>
+        <blockquote data-quote="refused"></blockquote></article>
+      <article><h2>What it hands over</h2>
+        <p>A model of the whole creek, with its limits stated. Good for the year’s volumes and for ordinary storms at the outlet. Not for flood peaks below the headwaters, or for low flows.</p>
+        <p>It also asks for what would fix that: cross-sections of the lower valley, or the storage behind the dams on Fourmile Creek.</p></article>
+    </div>
+    <figure class="canvas"></figure>
+    <div class="progress" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="after" id="after">
+  <h2>You stay in charge</h2>
+  <p>You choose how closely to watch, and can change it at any time:</p>
+  <ul>
+    <li><b>Approve each change.</b> Nothing in the model changes until you say so. This session ran that way.</li>
+    <li><b>Review each result.</b> It makes a change and runs the model. You accept or reject the result.</li>
+    <li><b>Review at the end.</b> It works through the job and shows you the outcome.</li>
+  </ul>
+  <p>Send it a message while it works, lock a value, or limit a range. Every run is a restore point you can go back to. It works on a copy, so your own project is never touched, and every step is kept in a log.</p>
+  <h2>About this session</h2>
+  <p id="about"></p>
+  <p>The words marked “Steered” are what it was told, cut for length and otherwise unchanged.</p>
+  <details><summary>Every run and search in this session</summary><div class="scroller"><table id="runs"></table></div></details>
+  <h2>What this does not show</h2>
+  <ul>
+    <li>This is one session on one creek. The <a href="./">benchmark</a> is where agents are measured, over many watersheds and with no help.</li>
+    <li>It is not the best model of this creek. The trial on the benchmark page had no help, took 56 runs, and fitted the outlet far better.</li>
+    <li>The model was fitted to one year, and no other year has tested it.</li>
+    <li>With better data on the lower valley, or a different way of routing the floods, the outlet could fit better than it does here.</li>
+  </ul>
+  <h2>Where it stands</h2>
+  <p>The co-pilot is in development and not yet available. It runs on the engineer’s own computer, with the HEC-HMS installed there. The AI model is reached over the internet.</p>
+  <p>Flow and rain are from <a href="https://waterdata.usgs.gov/">USGS gauges</a>, streams and catchments from USGS’s <a href="https://www.epa.gov/waterdata/nhdplus-national-hydrography-dataset-plus">NHDPlus</a>. <a href="https://www.hec.usace.army.mil/software/hec-hms/">HEC-HMS</a> is made by the U.S. Army Corps of Engineers, who have no part in this work.</p>
+</section>
+</main>
+<noscript><p class="after">The walkthrough needs JavaScript. Its figures are in <a href="data/session.json">data/session.json</a>.</p></noscript>
+<script type="module" src="copilot.js"></script>
+</body>
+</html>
